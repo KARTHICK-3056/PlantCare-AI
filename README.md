@@ -20,63 +20,59 @@ The project features a high-performance **FastAPI** Python backend and a beautif
 
 ```text
 PlantCare-AI/
-├── Plant Disease/
-│   └── backend/              # FastAPI server (main.py, disease_data.py)
-├── PlantCare_UI/             # React + Vite Frontend
-├── Real-ESRGAN/              # Image enhancement module
-├── requirements.txt          # Python dependencies
-├── run.bat                   # 1-Click Launch Script
-└── README.md                 # This file
+├── core/                     # Core logic, dataset, and models
+│   ├── backend/              # FastAPI server (main.py, disease_data.py)
+│   └── runs/                 # YOLO weights and training artifacts
+├── frontend/                 # React + Vite + Tailwind CSS Frontend
+├── Real-ESRGAN/              # Image enhancement submodule
+├── requirements.txt          # Combined Python dependencies
+├── run.bat                   # 1-Click Launch & Auto-Setup Script
+└── setup_deps.ps1            # Automated dependency management
 ```
 
 ---
 
-## 🚀 Installation & Quick Start
+## 🚀 Quick Start (Windows)
+
+The system is designed for a **1-Click Launch** on Windows, handling all dependencies automatically.
 
 ### Prerequisites
+- **Python 3.9+**
+- **Node.js 18+**
+- **NVIDIA GPU** (Optional, but recommended for faster AI enhancement)
 
-- **Python 3.8+**
-- **Node.js 18+** (for the React frontend)
-- **NVIDIA GPU** (optional, recommended for heavy inference)
+### Automated Launch
+Simply double-click **`run.bat`** in the root directory.
 
-### Step 1: Install Python Dependencies (Backend)
+The script will automatically:
+1. Detect your hardware (GPU vs CPU).
+2. Install the correct version of **PyTorch** if needed.
+3. Install all Python and Node.js dependencies.
+4. Verify and download AI model weights if missing.
+5. Start the Backend (Port 8000) and Frontend (Port 5173).
+6. Open the application in your browser.
 
-Open a terminal in the root `PlantCare-AI` directory and install the required core packages:
+---
 
-```bash
-pip install -r requirements.txt
-```
+## 🛠️ Manual Launch (Linux/macOS)
 
-### Step 2: Install Node Packages (Frontend)
+1. **Install Dependencies**:
+   ```bash
+   pip install -r requirements.txt
+   cd frontend && npm install && cd ..
+   ```
 
-Navigate to the frontend directory and install the web dependencies:
+2. **Run Backend**:
+   ```bash
+   cd core/backend
+   python -m uvicorn main:app --port 8000
+   ```
 
-```bash
-cd PlantCare_UI
-npm install
-cd ..
-```
-
-### Step 3: Setup Real-ESRGAN
-
-Navigate to the enhancement module and install the internal hooks:
-
-```bash
-cd Real-ESRGAN
-python setup.py develop
-cd ..
-```
-
-### Step 4: 1-Click Launch!
-
-For Windows users, simply double-click the included `run.bat` file in the root directory.
-
-This script will automatically:
-1. Start the FastAPI backend server on port `8000`.
-2. Start the Vite React development server.
-3. Automatically open the local web application in your default browser.
-
-*(If you are on Linux/macOS, you can run the backend with `cd "Plant Disease/backend" && uvicorn main:app --port 8000` and the frontend with `cd PlantCare_UI && npm run dev`)*
+3. **Run Frontend**:
+   ```bash
+   cd frontend
+   npm run dev
+   ```
 
 ---
 
@@ -111,17 +107,11 @@ The AI model covers comprehensive health and disease tracking for the following 
 
 ## 🛠️ Troubleshooting
 
-### Issue 1: Import Error with `rgb_to_grayscale`
-**Error**: `ImportError: cannot import name 'rgb_to_grayscale' from 'torchvision.transforms.functional_tensor'`
-**Solution**: This is a known API change in `torchvision`. 
-1. Navigate to your Python environment's site-packages: `...\Lib\site-packages\basicsr\data\degradations.py`
-2. Change the import from `functional_tensor` to `functional`:
-   ```python
-   from torchvision.transforms.functional import rgb_to_grayscale
-   ```
+### Ports Already in Use
+If Vite or FastAPI fails to start because port `5173` or `8000` is in use, terminate any existing Python/Node background processes via Task Manager or update the respective host ports in `run.bat`.
 
-### Issue 2: Ports Already in Use
-If Vite or FastAPI fails to start because port `8080` or `8000` is in use, terminate any existing Python/Node background processes via Task Manager or update the respective host ports in `run.bat`.
+### GPU Detection
+If you have an NVIDIA GPU but the system runs in CPU mode, ensure you have the latest NVIDIA drivers installed. The `run.bat` script will attempt to install the CUDA-enabled version of PyTorch automatically.
 
 ---
 
@@ -146,6 +136,6 @@ For issues, questions, or support, please contact the authors:
 
 ## 🙏 Acknowledgments
 
-- **YOLO**: Ultralytics for the object detection framework
-- **Real-ESRGAN**: Xintao Wang et al. for image enhancement
-- **FastAPI / React**: For the powerful full-stack architecture
+- **Ultralytics**: For the cutting-edge YOLOv11 framework.
+- **Xintao Wang**: For the incredible Real-ESRGAN research.
+- **FastAPI / React**: For the powerful full-stack architecture.
